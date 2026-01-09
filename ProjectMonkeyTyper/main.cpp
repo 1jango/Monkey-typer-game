@@ -41,7 +41,7 @@ auto createButton(Button &button, const sf::Font &font, const std::string &textS
     button.text.setCharacterSize(24);
     button.text.setFillColor(sf::Color::Yellow);
 
-    float textPosX = posX + button.shape.getSize().x / 2 - 8;
+    float textPosX = posX + button.shape.getSize().x/2;
     float textPosY = posY + button.shape.getSize().y / 2;
 
     button.text.setPosition(textPosX, textPosY);
@@ -199,7 +199,16 @@ auto main() -> int {
             "fig", "grape", "honeydew", "kiwi", "lemon",
             "mango", "nectarine", "orange", "papaya", "quince",
             "raspberry", "strawberry", "tangerine", "ugli", "voavanga",
-            "watermelon", "xigua", "yellowfruit", "zucchini"
+            "watermelon", "xigua", "yellowfruit", "zucchini",
+            "apricot", "blackberry", "blueberry", "cantaloupe", "clementine",
+            "dragonfruit", "gooseberry", "grapefruit", "jackfruit", "kumquat",
+            "lime", "lychee", "mandarin", "mulberry", "nectar",
+            "olive", "peach", "pear", "persimmon", "pineapple",
+            "plum", "pomegranate", "pumpkin", "rhubarb", "starfruit",
+            "tomato", "watercress", "yam", "zest", "coconut",
+            "elderflower", "fruit", "grapeseed", "hazelnut", "jujube",
+            "kiwifruit", "loquat", "mangosteen", "nectarine", "olive",
+            "peapod", "quince", "redcurrant", "soursop", "tamarind"
     };
 
     auto high_scores = std::vector<int>();
@@ -465,7 +474,7 @@ auto main() -> int {
                 it->text.move(it->speed * deltaTime / 3, 0);
                 window.draw(it->text);
                 if (it->text.getPosition().x > window.getSize().x) {
-                    iWord.play();
+                        iWord.play();
                     it = movingWords.erase(it);
                     if (--lives <= 0) {
                         gameOver = true;
